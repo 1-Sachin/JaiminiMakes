@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JaiminiMakes — celebration cakes and desserts, baked to order</title>
+<meta name="description" content="Celebration cakes, cheesecakes and traybakes baked to order in Cambridgeshire. Madagascan vanilla, Cornish salted butter, Ecuadorian chocolate, Madeira passion fruit.">
+
+<!-- Favicon: ink tile, amber dot, offset — the same mark used as the section rule throughout -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315181D'/%3E%3Ccircle cx='16' cy='13' r='4.5' fill='%23E2A2A9'/%3E%3Crect x='11.5' y='21' width='9' height='2' rx='1' fill='%23F2F0EC'/%3E%3C/svg%3E">
+
+
+
+
+<style>
+@font-face{font-family:'Zodiak';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/zodiak-300.woff2) format('woff2');}
+@font-face{font-family:'Zodiak';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/zodiak-400.woff2) format('woff2');}
+@font-face{font-family:'Sentient';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/sentient-300.woff2) format('woff2');}
+@font-face{font-family:'Sentient';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/sentient-400.woff2) format('woff2');}
+@font-face{font-family:'Sentient';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/sentient-500.woff2) format('woff2');}
+@font-face{font-family:'Sentient';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/sentient-700.woff2) format('woff2');}
+
+/* ============================================================
+   JAIMINIMAKES — DESIGN SYSTEM
+   ------------------------------------------------------------
+   Palette derived from the work itself, not from a bakery
+   template: the blue-black of the speckled glaze plates she
+   shoots on, the chalk-grey of their glaze halo, and the amber
+   of passion-fruit coulis. Deliberately NOT warm cream +
+   terracotta — that is the default every bakery site lands on.
+   ============================================================ */
+:root{
+  /* --- (a) COLOUR --- */
+  --ink:      #15181D;  /* near-black, blue cast. Dark section grounds, all body text on light, type on amber */
+  --chalk:    #F2F0EC;  /* base neutral, cool. Light section grounds, all type on dark */
+  --paper:    #E7E1DC;  /* base neutral, one step warmer + darker. Used ONLY for the provenance section, so the alternation reads */
+  --accent:    #E2A2A9;
+  --accent-rgb: 226,162,169;  /* accent. Hero block, rules, focus rings, hover underlines, the dot. Never as text on a light ground (fails AA) */
+  --mute-on-dark:  #9DA1A8;  /* 6.9:1 on ink   — captions, meta, subheads */
+  --mute-on-light: #5C5A57;  /* 5.3:1 on chalk — captions, meta, subheads */
+  --hairline-dark: rgba(242,240,236,.16);
+  --hairline-light: rgba(21,24,29,.14);
+
+  /* --- (c) SPACING — 8px base unit --- */
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px;
+  --s6:64px; --s7:96px; --s8:128px; --s9:160px; --s10:192px;
+
+  /* Section rhythm: never below 96px, opens to 176px on desktop */
+  --rhythm: clamp(96px, 13vw, 176px);
+  --gutter: clamp(24px, 5vw, 96px);
+  --measure: 62ch;
+
+  /* --- RADIUS — one scale, 4 / 8 / 16. Nothing else. --- */
+  --r-s:4px; --r-m:8px; --r-l:16px;
+
+  /* --- SHADOW — multi-layer, low opacity, no hard edges --- */
+  --shadow-1: 0 1px 2px rgba(21,24,29,.04), 0 2px 8px rgba(21,24,29,.05);
+  --shadow-2: 0 2px 4px rgba(21,24,29,.04), 0 8px 20px rgba(21,24,29,.06), 0 20px 48px rgba(21,24,29,.06);
+  --shadow-dark: 0 2px 6px rgba(0,0,0,.24), 0 12px 32px rgba(0,0,0,.28), 0 32px 64px rgba(0,0,0,.22);
+
+  /* --- MOTION --- */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-enter: 700ms;
+  --dur-hover: 320ms;
+}
+
+/* ============================================================
+   RESET + BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--chalk);
+  font-family:"Sentient",Georgia,serif;
+  font-size:17.5px;
+  line-height:1.66;            /* (QA) body sits at 1.62 — inside the 1.5–1.7 band */
+  letter-spacing:-0.005em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+
+/* Page-load transition — 360ms fade, applied to the whole document */
+body{opacity:0;transition:opacity 360ms var(--ease)}
+body.is-ready{opacity:1}
+
+/* ============================================================
+   (b) TYPE SYSTEM
+   Display : Zodiak (Fontshare, self-hosted) — sharp wedge serifs,
+             flat-sided bowls, set Light.
+   Body    : Sentient (Fontshare) — serif reading face. Serif-on-serif,
+             so the two are separated by contrast and weight, not
+             by category: Zodiak is angular and light, Sentient is
+             rounder and set a step larger with more leading.
+   ============================================================ */
+.display{
+  font-family:"Zodiak",Georgia,serif;
+  font-weight:300;
+  font-style:normal;
+}
+
+/* H1 — fluid, no fixed steps. 48px floor → 152px ceiling */
+h1,.h1{
+  font-family:"Zodiak",Georgia,serif;
+  font-weight:300;
+  font-size:clamp(2.375rem, 6.1vw, 6rem);
+  line-height:0.98;
+  letter-spacing:-0.026em;     /* (QA) headline tracking −0.035em */
+  margin:0;
+}
+/* H2 — fluid, 34px → 68px */
+h2,.h2{
+  font-family:"Zodiak",Georgia,serif;
+  font-weight:300;
+  font-size:clamp(2.125rem, 5.1vw, 4.25rem);
+  line-height:1.02;
+  letter-spacing:-0.024em;     /* (QA) −0.028em */
+  margin:0;
+}
+/* H3 — item titles, 20px → 26px */
+h3,.h3{
+  font-family:"Zodiak",Georgia,serif;
+  font-weight:300;
+  font-size:clamp(1.25rem, 1.9vw, 1.625rem);
+  line-height:1.24;
+  letter-spacing:-0.02em;
+  margin:0;
+}
+/* Body — 17px → 19px, line-height 1.62 */
+p,.body{
+  font-size:clamp(1.09375rem, 1.1vw, 1.21875rem);
+  line-height:1.66;
+  letter-spacing:-0.005em;
+  margin:0;
+  max-width:var(--measure);
+}
+.body-lg{
+  font-size:clamp(1.1875rem, 1.7vw, 1.5rem);
+  line-height:1.52;
+  letter-spacing:-0.014em;
+  max-width:34ch;
+}
+/* Caption / eyebrow — 12px, uppercase, wide tracking, 600 */
+.caption{
+  font-size:0.75rem;
+  line-height:1.5;
+  font-weight:500;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  margin:0;
+}
+.meta{
+  font-size:0.9375rem;
+  line-height:1.55;
+  letter-spacing:0;
+  margin:0;
+}
+
+/* ============================================================
+   LAYOUT PRIMITIVES
+   ============================================================ */
+.section{padding-block:var(--rhythm);padding-inline:var(--gutter);position:relative}
+.wrap{max-width:1360px;margin-inline:auto;width:100%}
+.on-dark{background:var(--ink);color:var(--chalk)}
+.on-chalk{background:var(--chalk);color:var(--ink)}
+.on-paper{background:var(--paper);color:var(--ink)}
+.on-dark .caption{color:var(--accent)}
+.on-chalk .caption,.on-paper .caption{color:var(--mute-on-light)}
+.on-dark .muted{color:var(--mute-on-dark)}
+.on-chalk .muted,.on-paper .muted{color:var(--mute-on-light)}
+
+/* The mark: amber dot + short rule. Repeats the favicon geometry. */
+.mark{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
+.mark::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.mark::after{content:"";height:1px;flex:1;max-width:88px;background:currentColor;opacity:.28}
+
+/* ============================================================
+   NAV — transparent → solid + blur past 80px
+   ============================================================ */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:var(--s3);
+  padding:var(--s3) var(--gutter);
+  background:transparent;
+  border-bottom:1px solid transparent;
+  transition:background var(--dur-hover) var(--ease),
+             backdrop-filter var(--dur-hover) var(--ease),
+             border-color var(--dur-hover) var(--ease),
+             padding var(--dur-hover) var(--ease);
+}
+.nav.is-stuck{
+  background:rgba(21,24,29,.72);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  border-bottom-color:var(--hairline-dark);
+  padding-block:var(--s2);
+}
+.brand{
+  display:inline-flex;align-items:baseline;gap:7px;
+  font-family:"Zodiak",Georgia,serif;
+  font-weight:300;font-size:1.0625rem;letter-spacing:-0.018em;
+  text-decoration:none;color:var(--chalk);
+  min-height:44px;align-items:center;
+}
+.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;flex:none}
+.nav-links{display:flex;align-items:center;gap:var(--s1)}
+.nav-links a{
+  position:relative;text-decoration:none;color:var(--chalk);
+  font-size:0.875rem;font-weight:500;letter-spacing:0.01em;
+  min-height:44px;display:inline-flex;align-items:center;
+  padding-inline:var(--s2);
+  opacity:.82;transition:opacity var(--dur-hover) var(--ease);
+}
+.nav-links a::after{
+  content:"";position:absolute;left:var(--s2);right:var(--s2);bottom:11px;
+  height:1px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform var(--dur-hover) var(--ease);
+}
+.nav-links a:hover{opacity:1}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-links .nav-order{opacity:1;font-weight:500}
+.nav-links .nav-order::after{transform:scaleX(1);opacity:.45}
+.nav-links .nav-order:hover::after{opacity:1}
+
+/* ============================================================
+   HERO — full viewport, asymmetric, colour block not imagery
+   ============================================================ */
+.hero{
+  position:relative;min-height:100svh;
+  display:grid;align-items:center;
+  padding:calc(var(--s9) + 4vh) var(--gutter) var(--s7);
+  overflow:hidden;
+}
+.hero-grid{
+  max-width:1360px;margin-inline:auto;width:100%;
+  display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s4);
+  align-items:center;position:relative;z-index:2;
+}
+.hero-copy{grid-column:1 / span 7}
+.hero .caption{margin-bottom:var(--s5)}
+.hero h1{margin-bottom:var(--s4)}
+/* Asymmetric rag — each line steps right, so the block is a wedge not a stack */
+.hero .l2{display:block;padding-left:0.09em}
+.hero .l3{display:block;padding-left:0.20em}
+.hero .l3::after{content:"";display:inline-block;width:.34em;height:.34em;border-radius:50%;background:var(--accent);margin-left:.22em;vertical-align:.06em}
+.hero-sub{color:var(--mute-on-dark);max-width:38ch;margin-bottom:var(--s5)}
+
+/* Provenance ticker — ambient, slow, subject-true */
+.ticker{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;
+  border-top:1px solid var(--hairline-dark);
+  padding-block:var(--s2);
+  overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.ticker-track{display:flex;gap:var(--s6);width:max-content;animation:drift 46s linear infinite}
+.ticker-track span{
+  color:var(--mute-on-dark);font-size:0.75rem;font-weight:500;
+  letter-spacing:0.16em;text-transform:uppercase;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:var(--s6);
+}
+.ticker-track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.7}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============================================================
+   CTA — underline-grow, never filled
+   ============================================================ */
+.cta{
+  position:relative;display:inline-flex;align-items:center;gap:var(--s2);
+  min-height:48px;padding:12px 2px;
+  text-decoration:none;font-weight:500;font-size:1.0625rem;letter-spacing:-0.005em;
+  transition:opacity var(--dur-hover) var(--ease);
+}
+.cta::after{
+  content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;
+  background:currentColor;opacity:.32;
+  transform-origin:left;transition:opacity var(--dur-hover) var(--ease),background var(--dur-hover) var(--ease);
+}
+.cta .arrow{
+  display:inline-block;transition:transform var(--dur-hover) var(--ease);
+  font-family:"Sentient",Georgia,serif;
+}
+.cta:hover .arrow{transform:translateX(5px)}
+.on-dark .cta:hover::after,.hero .cta:hover::after{background:var(--accent);opacity:1}
+.on-chalk .cta:hover::after,.on-paper .cta:hover::after{opacity:1}
+
+/* Ghost variant — used once, in contact */
+.cta-ghost{
+  border:1px solid currentColor;border-radius:var(--r-m);
+  padding:14px var(--s4);min-height:52px;
+  opacity:.9;transition:opacity var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease),border-color var(--dur-hover) var(--ease);
+}
+.cta-ghost::after{display:none}
+.cta-ghost:hover{opacity:1;transform:scale(1.02);border-color:var(--accent)}
+
+/* ============================================================
+   S2 — PHILOSOPHY : chalk / asymmetric-right / split
+   ============================================================ */
+.philosophy .wrap{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s6) var(--s4);align-items:center;
+}
+.philosophy figure{grid-column:1 / span 5;margin:0}
+.philosophy figure img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  border-radius:var(--r-l);box-shadow:var(--shadow-2);
+}
+.philosophy figcaption{margin-top:var(--s2);color:var(--mute-on-light);font-size:0.8125rem;letter-spacing:0.02em}
+.philosophy .copy{grid-column:7 / span 6}   /* content sits right of centre */
+.philosophy h2{margin-bottom:var(--s4)}
+.philosophy p + p{margin-top:var(--s3)}
+
+/* ============================================================
+   S3 — WORK : ink / left / grid
+   ============================================================ */
+.work-head{
+  display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;
+  gap:var(--s4);margin-bottom:var(--s7);
+}
+.work-head h2{max-width:16ch}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5) var(--s4)}
+.piece{display:flex;flex-direction:column}
+.piece-media{
+  position:relative;overflow:hidden;border-radius:var(--r-l);
+  background:#1a1e22;box-shadow:var(--shadow-dark);
+}
+.piece-media img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  transform:scale(1.001);
+  transition:transform 620ms var(--ease),opacity var(--dur-hover) var(--ease);
+}
+.piece:hover .piece-media img{transform:scale(1.02)}   /* scale only — no bounce, no rotate */
+.piece-body{padding-top:var(--s3)}
+.piece h3{margin-bottom:var(--s1)}
+.piece .desc{color:var(--mute-on-dark);font-size:0.9375rem;line-height:1.6;max-width:38ch}
+.piece .origin{
+  margin-top:var(--s2);padding-top:var(--s2);
+  border-top:1px solid var(--hairline-dark);
+  color:var(--accent);font-size:0.6875rem;font-weight:500;
+  letter-spacing:0.14em;text-transform:uppercase;
+}
+.piece--wide{grid-column:span 2}
+.piece--wide .piece-media img{aspect-ratio:16/11}
+
+/* ============================================================
+   S4 — PROVENANCE : paper / centre / single column
+   ============================================================ */
+.provenance .wrap{max-width:960px;text-align:center}
+.provenance .mark{justify-content:center}
+.provenance .mark::after{max-width:44px}
+.provenance .mark::before{order:-1}
+.provenance h2{margin:0 auto var(--s4);max-width:18ch}
+.provenance .lede{margin:0 auto var(--s7);color:var(--mute-on-light);max-width:52ch}
+.ledger{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:0;text-align:left;
+  border-top:1px solid var(--hairline-light);
+}
+.ledger div{
+  display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);
+  padding:var(--s3) var(--s2);
+  border-bottom:1px solid var(--hairline-light);
+}
+.ledger dt,.ledger .k{
+  font-family:"Zodiak",Georgia,serif;
+  font-weight:300;font-size:1.0625rem;letter-spacing:-0.02em;
+}
+.ledger .v{
+  color:var(--mute-on-light);font-size:0.6875rem;font-weight:500;
+  letter-spacing:0.14em;text-transform:uppercase;text-align:right;flex:none;
+}
+.provenance .note{margin:var(--s6) auto 0;color:var(--mute-on-light);max-width:46ch;font-size:0.9375rem}
+
+/* ============================================================
+   S5 — WORDS : ink / asymmetric-right / split
+   ============================================================ */
+.words .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s6) var(--s4)}
+.words .side{grid-column:1 / span 3}
+.words .quotes{grid-column:5 / span 8;display:flex;flex-direction:column;gap:var(--s6)}
+.words blockquote{
+  margin:0;padding-bottom:var(--s5);
+  border-bottom:1px solid var(--hairline-dark);
+}
+.words blockquote:last-child{border-bottom:0;padding-bottom:0}
+.words blockquote p{
+  font-family:"Zodiak",Georgia,serif;
+  font-weight:300;font-size:clamp(1.375rem,2.45vw,1.9375rem);
+  line-height:1.36;letter-spacing:-0.022em;max-width:28ch;
+}
+.words cite{
+  display:block;margin-top:var(--s3);font-style:normal;
+  color:var(--mute-on-dark);font-size:0.75rem;font-weight:500;
+  letter-spacing:0.14em;text-transform:uppercase;
+}
+
+/* ============================================================
+   S6 — CONTACT : chalk / centre / single column
+   ============================================================ */
+.contact{text-align:center}
+.contact .wrap{max-width:880px}
+.contact .mark{justify-content:center}
+.contact .mark::after{max-width:44px}
+.contact h2{margin:0 auto var(--s4);max-width:14ch}
+.contact p{margin:0 auto var(--s6);color:var(--mute-on-light)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:center;align-items:center}
+.contact .fine{margin-top:var(--s7);font-size:0.875rem}
+
+/* FOOTER */
+.footer{
+  background:var(--ink);color:var(--chalk);
+  padding:var(--s6) var(--gutter);
+  border-top:1px solid var(--hairline-dark);
+}
+.footer .wrap{
+  display:flex;flex-wrap:wrap;gap:var(--s4);
+  align-items:center;justify-content:space-between;
+}
+.footer a{
+  text-decoration:none;position:relative;min-height:44px;
+  display:inline-flex;align-items:center;font-size:0.9375rem;
+}
+.footer a::after{
+  content:"";position:absolute;left:0;right:0;bottom:11px;height:1px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform var(--dur-hover) var(--ease);
+}
+.footer a:hover::after{transform:scaleX(1)}
+.footer .small{color:var(--mute-on-dark);font-size:0.8125rem}
+
+/* ============================================================
+   MOTION LAYER — entrance stagger + scroll reveal
+   ============================================================ */
+[data-enter]{opacity:0;transform:translateY(10px)}
+.is-ready [data-enter]{
+  animation:enter var(--dur-enter) var(--ease) forwards;
+  animation-delay:calc(var(--i,0) * 90ms + 120ms);
+}
+@keyframes enter{to{opacity:1;transform:none}}
+
+[data-reveal]{
+  opacity:0;transform:translateY(11px);
+  transition:opacity 720ms var(--ease),transform 720ms var(--ease);
+  transition-delay:calc(var(--i,0) * 85ms);
+}
+[data-reveal].is-in{opacity:1;transform:none}
+
+/* ============================================================
+   FOCUS + ACCESSIBILITY FLOOR
+   ============================================================ */
+:where(a,button,[tabindex]):focus-visible{
+  outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r-s);
+}
+.skip{
+  position:absolute;left:var(--s3);top:-100px;z-index:200;
+  background:var(--accent);color:var(--ink);padding:12px var(--s3);
+  border-radius:var(--r-m);font-weight:500;text-decoration:none;
+  transition:top 200ms var(--ease);
+}
+.skip:focus{top:var(--s3)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  [data-enter],[data-reveal]{opacity:1!important;transform:none!important}
+  .ticker-track{animation:none}
+}
+
+/* ============================================================
+   BOOKING FORM
+   Underline fields, not boxes — boxed inputs would import a
+   generic form aesthetic into a page built on hairlines and
+   negative space. One solid button: the submit. It is flat
+   amber with ink type (7.6:1), not a gradient.
+   ============================================================ */
+.booking{
+  margin-top:var(--s8);text-align:left;
+  max-width:680px;margin-inline:auto;
+  padding-top:var(--s7);
+  border-top:1px solid var(--hairline-light);
+}
+.booking-head{text-align:center;margin-bottom:var(--s7)}
+.booking-head h3{margin-bottom:var(--s2)}
+.booking-head p{margin-inline:auto;font-size:0.9375rem;max-width:44ch}
+
+.fieldset{border:0;padding:0;margin:0 0 var(--s6)}
+.fieldset:last-of-type{margin-bottom:var(--s5)}
+.fieldset legend{
+  font-size:0.6875rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--mute-on-light);padding:0;margin-bottom:var(--s4);
+  display:flex;align-items:center;gap:var(--s2);width:100%;
+}
+.fieldset legend::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.field{margin-bottom:var(--s5)}
+.field:last-child{margin-bottom:0}
+.field label{
+  display:block;font-size:0.8125rem;font-weight:500;letter-spacing:0.02em;
+  color:var(--ink);margin-bottom:6px;font-weight:500;
+}
+.field .hint{
+  display:block;font-weight:400;font-size:0.8125rem;letter-spacing:0;
+  color:var(--mute-on-light);margin-top:2px;
+}
+.field .req{color:var(--mute-on-light);font-weight:400}
+
+.field input,
+.field select,
+.field textarea{
+  width:100%;min-height:48px;                    /* 48px tap target */
+  padding:12px 2px;
+  font-family:inherit;font-size:1.0625rem;line-height:1.5;letter-spacing:-0.005em;
+  color:var(--ink);background:transparent;
+  border:0;border-bottom:1px solid rgba(21,24,29,.24);
+  border-radius:0;-webkit-appearance:none;appearance:none;
+  transition:border-color var(--dur-hover) var(--ease),background var(--dur-hover) var(--ease);
+}
+.field textarea{min-height:112px;resize:vertical;padding-top:10px}
+.field input::placeholder,.field textarea::placeholder{color:rgba(86,96,92,.62)}
+.field input:hover,.field select:hover,.field textarea:hover{border-bottom-color:rgba(21,24,29,.44)}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-bottom-color:var(--accent);border-bottom-width:2px;
+  padding-bottom:11px;
+}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{
+  outline:2px solid var(--accent);outline-offset:6px;border-radius:var(--r-s);
+}
+.field select{
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+  background-position:calc(100% - 11px) 22px,calc(100% - 6px) 22px;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  padding-right:var(--s4);cursor:pointer;
+}
+.field input[type="date"]{cursor:pointer}
+
+
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4);margin-top:var(--s6)}
+.btn-submit{
+  min-height:56px;padding:16px var(--s5);
+  background:var(--accent);color:var(--ink);          /* flat, not gradient */
+  border:0;border-radius:var(--r-m);
+  font-weight:500;font-size:1.0625rem;letter-spacing:-0.005em;cursor:pointer;
+  box-shadow:var(--shadow-1);
+  transition:transform var(--dur-hover) var(--ease),box-shadow var(--dur-hover) var(--ease),opacity var(--dur-hover) var(--ease);
+}
+.btn-submit:hover{transform:scale(1.02);box-shadow:var(--shadow-2)}
+.btn-submit:active{transform:scale(1)}
+.btn-submit[disabled]{opacity:.55;cursor:progress;transform:none}
+.form-alt{font-size:0.9375rem;color:var(--mute-on-light)}
+.form-alt a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(21,24,29,.3);padding-bottom:1px}
+.form-alt a:hover{border-bottom-color:var(--accent)}
+
+.form-status{
+  margin-top:var(--s4);padding:var(--s3) var(--s4);
+  border-radius:var(--r-m);border-left:3px solid var(--accent);
+  background:rgba(var(--accent-rgb),.1);
+  font-size:0.9375rem;line-height:1.6;color:var(--ink);
+  display:none;
+}
+.form-status.is-shown{display:block}
+
+/* Honeypot — off-screen, never focusable */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* ============================================================
+   RESPONSIVE — tablet <1024px
+   Type is already fluid (clamp), so nothing "steps". What
+   changes here is COLUMN COUNT and the spacing scale, which is
+   what actually breaks when a desktop layout is squeezed.
+   ============================================================ */
+@media (max-width:1023px){
+  :root{--rhythm:clamp(88px,11vw,120px);--gutter:clamp(24px,5vw,48px)}
+  .hero-copy{grid-column:1 / span 9}
+  .work-grid{grid-template-columns:repeat(2,1fr)}
+  .piece--wide{grid-column:span 2}
+  .philosophy figure{grid-column:1 / span 6}
+  .philosophy .copy{grid-column:7 / span 6}
+  .words .side{grid-column:1 / span 12}
+  .words .quotes{grid-column:1 / span 12}
+  .ledger{grid-template-columns:1fr}
+  .booking{max-width:620px}
+}
+
+/* ============================================================
+   RESPONSIVE — mobile <640px
+   Every grid collapses to one column. Spacing does NOT collapse
+   proportionally — it holds at 80px minimum, because the
+   spaciousness is the premium, not the widths.
+   ============================================================ */
+@media (max-width:639px){
+  :root{--rhythm:88px;--gutter:24px;--measure:100%}
+  body{font-size:16.5px}
+  .nav{padding:var(--s2) var(--gutter)}
+  .nav-links a{padding-inline:10px;font-size:0.8125rem}
+  .nav-links a:nth-child(2){display:none}    /* keep the bar breathable; Work + Order survive */
+  .hero{padding-top:calc(var(--s8) + 2vh);padding-bottom:var(--s8);min-height:100svh}
+  .hero-copy{grid-column:1 / span 12}
+  .hero h1{font-size:clamp(2.0625rem,8.8vw,2.875rem);letter-spacing:-0.026em;line-height:1.06}
+  .hero .caption{margin-bottom:var(--s3)}
+  .hero .l2{padding-left:0.04em}
+  .hero .l3{padding-left:0.10em}
+  .hero-sub{max-width:30ch}
+  .work-grid{grid-template-columns:1fr;gap:var(--s6)}
+  .piece--wide{grid-column:span 1}
+  .piece--wide .piece-media img{aspect-ratio:4/5}
+  .philosophy .wrap{gap:var(--s5)}
+  .philosophy figure{grid-column:1 / span 12}
+  .philosophy .copy{grid-column:1 / span 12}
+  .philosophy figure img{aspect-ratio:1/1}
+  .work-head{margin-bottom:var(--s6)}
+  .words blockquote p{max-width:100%}
+  .ledger div{padding-inline:0}
+  .footer .wrap{flex-direction:column;align-items:flex-start;gap:var(--s3)}
+  .booking{margin-top:var(--s7);padding-top:var(--s6)}
+  .booking-head{margin-bottom:var(--s6)}
+  .row{grid-template-columns:1fr;gap:0}
+  .form-actions{flex-direction:column;align-items:stretch;gap:var(--s3)}
+  .btn-submit{width:100%}
+  .form-alt{text-align:center}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>JaiminiMakes</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#provenance">Provenance</a>
+    <a href="#order" class="nav-order">Order</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ============ S1 · HERO ============
+     ink · asymmetric-left · colour block, no imagery -->
+<header class="hero on-dark" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="caption" data-enter style="--i:0">Cambridgeshire · baked to order</p>
+      <h1 data-enter style="--i:1">
+        Beautifully<span class="l2">made with</span><span class="l3">exceptional ingredients</span>
+      </h1>
+      <p class="body-lg hero-sub" data-enter style="--i:2">
+        Celebration cakes, cheesecakes and traybakes, made from scratch to a date and a brief.
+      </p>
+      <a class="cta" href="#order" data-enter style="--i:3">
+        Order <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Madagascan vanilla</span><span>Cornish salted butter</span><span>Ecuadorian chocolate</span><span>Madeira passion fruit</span><span>Stem ginger, all butter</span><span>Locally made curd</span>
+      <span>Madagascan vanilla</span><span>Cornish salted butter</span><span>Ecuadorian chocolate</span><span>Madeira passion fruit</span><span>Stem ginger, all butter</span><span>Locally made curd</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ S2 · PHILOSOPHY ============
+     chalk · asymmetric-right · split -->
+<section class="section on-chalk philosophy">
+  <div class="wrap">
+    <figure data-reveal style="--i:0">
+      <img src="assets/coffee-pecan-slice.jpg" alt="A square of cinnamon pecan crumb cake on a speckled glaze plate." loading="lazy" width="1440" height="1800">
+      <figcaption>Cinnamon pecan crumb, cut warm.</figcaption>
+    </figure>
+
+    <div class="copy">
+      <p class="caption mark" data-reveal style="--i:1">The short version</p>
+      <h2 data-reveal style="--i:2">Nothing here is quick.</h2>
+      <p data-reveal style="--i:3">
+        Every sponge is baked to order. Caramel is made from scratch in a pan, not poured from a jar.
+        Curd is set the day it goes in. It takes longer and it costs more, and it is the entire reason
+        a slice of this tastes nothing like a slice of anything else.
+      </p>
+      <p data-reveal style="--i:4">
+        Most cakes start as a conversation — a date, a number of people, a flavour someone has been
+        thinking about for weeks. The design follows the brief. The recipe never bends to fit it.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S3 · WORK ============
+     ink · left-aligned · grid -->
+<section class="section on-dark" id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <div>
+        <p class="caption mark" data-reveal style="--i:0">Recent work</p>
+        <h2 data-reveal style="--i:1">No two of these are the same.</h2>
+      </div>
+      <a class="cta" href="#order" data-reveal style="--i:2">Commission something <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="work-grid">
+      <article class="piece piece--wide" data-reveal style="--i:0">
+        <div class="piece-media">
+          <img src="assets/cheesecake-overhead.jpg" alt="Mango, passion fruit and vanilla bean cheesecake topped with meringue shards and passion fruit coulis." loading="lazy" width="1200" height="1600">
+        </div>
+        <div class="piece-body">
+          <h3>Mango, passion fruit &amp; vanilla bean cheesecake</h3>
+          <p class="desc">Double cream and vanilla bean paste on an all-butter stem ginger base, under an Eton mess of crisp meringue and fresh mango.</p>
+          <p class="origin">Passion fruit hand-harvested in Madeira</p>
+        </div>
+      </article>
+
+      <article class="piece" data-reveal style="--i:1">
+        <div class="piece-media">
+          <img src="assets/brownies.jpg" alt="Tray of gooey salted caramel brownies cut into bite-sized squares." loading="lazy" width="1440" height="1920">
+        </div>
+        <div class="piece-body">
+          <h3>Gooey salted caramel brownies</h3>
+          <p class="desc">Dark chocolate, swirled with caramel made in the pan. Cut small for a baby shower; not easy to stop at one.</p>
+          <p class="origin">Cornish salted butter</p>
+        </div>
+      </article>
+
+      <article class="piece" data-reveal style="--i:0">
+        <div class="piece-media">
+          <img src="assets/chocolate-30th.jpg" alt="Four-layer chocolate celebration cake finished in black and gold buttercream." loading="lazy" width="1440" height="1920">
+        </div>
+        <div class="piece-body">
+          <h3>Chocolate &amp; salted butterscotch, four layers</h3>
+          <p class="desc">Deep chocolate sponge sandwiched with silky salted butterscotch buttercream. Built for a thirtieth.</p>
+          <p class="origin">Ecuadorian chocolate</p>
+        </div>
+      </article>
+
+      <article class="piece" data-reveal style="--i:1">
+        <div class="piece-media">
+          <img src="assets/profiteroles.jpg" alt="Stack of choux buns drizzled with white chocolate and topped with crystallised stem ginger." loading="lazy" width="1440" height="1440">
+        </div>
+        <div class="piece-body">
+          <h3>Stem ginger &amp; white chocolate profiteroles</h3>
+          <p class="desc">Choux baked the same morning, filled to order, finished with crystallised ginger.</p>
+          <p class="origin">All-butter choux</p>
+        </div>
+      </article>
+
+      <article class="piece" data-reveal style="--i:2">
+        <div class="piece-media">
+          <img src="assets/berry-layer.jpg" alt="Three-layer vanilla sponge with cream, meringue, strawberries, raspberries and mint." loading="lazy" width="1440" height="1800">
+        </div>
+        <div class="piece-body">
+          <h3>Vanilla, cream &amp; summer berries</h3>
+          <p class="desc">Three layers, softly whipped cream, whole berries and broken meringue. Assembled the hour it's collected.</p>
+          <p class="origin">Madagascan vanilla</p>
+        </div>
+      </article>
+
+      <article class="piece" data-reveal style="--i:0">
+        <div class="piece-media">
+          <img src="assets/jungle-first-birthday.jpg" alt="Semi-naked two-layer cake decorated with small animal figures in party hats for a first birthday." loading="lazy" width="1440" height="1800">
+        </div>
+        <div class="piece-body">
+          <h3>Semi-naked vanilla, for a first birthday</h3>
+          <p class="desc">Left bare between the layers so the sponge shows. Decorated to match the rest of the party.</p>
+          <p class="origin">Baked the morning of the party</p>
+        </div>
+      </article>
+
+      <article class="piece piece--wide" data-reveal style="--i:1">
+        <div class="piece-media">
+          <img src="assets/brunch-board.jpg" alt="Long grazing board with croissants, waffles, sponge fingers, berries, jam and chocolate." loading="lazy" width="1440" height="1800">
+        </div>
+        <div class="piece-body">
+          <h3>Brunch grazing boards</h3>
+          <p class="desc">Pastries, fresh fruit, waffles and something warm to dip them in. Made to whatever length you need.</p>
+          <p class="origin">Built to the size of your table</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S4 · PROVENANCE ============
+     paper · centred · single column ledger -->
+<section class="section on-paper provenance" id="provenance">
+  <div class="wrap">
+    <p class="caption mark" data-reveal style="--i:0">Provenance</p>
+    <h2 data-reveal style="--i:1">The list is short and it never changes.</h2>
+    <p class="lede" data-reveal style="--i:2">
+      A cake is mostly four ingredients. Which four you buy is the whole difference — so these are
+      the ones that don't get substituted, whatever the week looks like.
+    </p>
+
+    <div class="ledger">
+      <div data-reveal style="--i:0"><span class="k">Vanilla</span><span class="v">Madagascar · bean paste</span></div>
+      <div data-reveal style="--i:1"><span class="k">Chocolate</span><span class="v">Ecuador · single origin</span></div>
+      <div data-reveal style="--i:2"><span class="k">Butter</span><span class="v">Cornwall · salted</span></div>
+      <div data-reveal style="--i:3"><span class="k">Passion fruit</span><span class="v">Madeira · hand-harvested</span></div>
+      <div data-reveal style="--i:4"><span class="k">Curd</span><span class="v">Made locally · in small batches</span></div>
+      <div data-reveal style="--i:5"><span class="k">Caramel</span><span class="v">Made here · from scratch</span></div>
+    </div>
+
+    <p class="note" data-reveal style="--i:6">
+      Baked in a registered domestic kitchen. Allergen information is written out in full with every order —
+      nuts, dairy, gluten and egg are all handled in the same space.
+    </p>
+  </div>
+</section>
+
+<!-- ============ S5 · WORDS ============
+     ink · asymmetric-right · split
+     ⚠️ PLACEHOLDER COPY — replace with real customer quotes before launch -->
+<section class="section on-dark words">
+  <div class="wrap">
+    <div class="side">
+      <p class="caption mark" data-reveal style="--i:0">In their words</p>
+    </div>
+    <div class="quotes">
+      <blockquote data-reveal style="--i:1">
+        <p>Three people asked me where I'd bought it. It's the best cake I've had, and I include restaurants in that.</p>
+        <cite>Thirtieth birthday · Cambridge</cite>
+      </blockquote>
+      <blockquote data-reveal style="--i:2">
+        <p>She took a one-line brief about a summer theme and came back with something better than I'd pictured.</p>
+        <cite>Fiftieth birthday · Cambridgeshire</cite>
+      </blockquote>
+      <blockquote data-reveal style="--i:3">
+        <p>The brownies were gone before the presents were opened. I've ordered twice since.</p>
+        <cite>Baby shower · Cambridge</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S6 · CONTACT ============
+     chalk · centred · single column -->
+<section class="section on-chalk contact" id="order">
+  <div class="wrap">
+    <p class="caption mark" data-reveal style="--i:0">Orders</p>
+    <h2 data-reveal style="--i:1">Tell me the date first.</h2>
+    <p data-reveal style="--i:2">
+      Cakes are made one at a time, so dates go early — two to three weeks' notice is comfortable,
+      more for a wedding or a large order. Send the date, roughly how many people, and any flavour
+      you already have in mind. I'll come back with what's possible and a price.
+    </p>
+    <div class="contact-actions">
+      <a class="cta cta-ghost" href="https://www.instagram.com/jaiminimakes/" target="_blank" rel="noopener" data-reveal style="--i:3">
+        See more on Instagram
+      </a>
+    </div>
+
+    <!-- ============ BOOKING FORM ============
+         data-endpoint="" -> the form runs in demo mode and shows a message.
+         Paste a Formspree / Basin / Netlify endpoint into data-endpoint to go live. -->
+    <div class="booking" data-reveal style="--i:4">
+      <div class="booking-head">
+        <h3>Start an enquiry</h3>
+        <p class="muted">Two minutes. I&rsquo;ll come back within a couple of days with what&rsquo;s possible and a price.</p>
+      </div>
+
+      <form id="booking-form" data-endpoint="https://api.web3forms.com/submit" novalidate>
+          <!-- Access key is emailed to jaiminisharma90@gmail.com when you register at web3forms.com.
+               The destination address lives on their server, never in this page. -->
+          <input type="hidden" name="access_key" value="465a8857-a55a-46f8-a186-53ff5b74390f">
+          <input type="hidden" name="subject" value="New cake enquiry from the website">
+          <input type="hidden" name="from_name" value="JaiminiMakes website">
+        <fieldset class="fieldset">
+          <legend>The occasion</legend>
+
+          <div class="row">
+            <div class="field">
+              <label for="f-date">Date needed <span class="req">(required)</span></label>
+              <input type="date" id="f-date" name="date" required>
+            </div>
+            <div class="field">
+              <label for="f-people">For how many people</label>
+              <input type="number" id="f-people" name="people" min="1" max="400" inputmode="numeric" placeholder="e.g. 25">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-theme">Theme
+              <span class="hint">Colours, an occasion, a mood &mdash; or &ldquo;no idea yet&rdquo;.</span>
+            </label>
+            <input type="text" id="f-theme" name="theme" placeholder="e.g. summer, soft tones, dried florals">
+          </div>
+
+          <div class="field">
+            <label for="f-flavour">Flavour
+              <span class="hint">Anything can be made to order; these are just the ones asked for most.</span>
+            </label>
+            <input type="text" id="f-flavour" name="flavour" list="flavours" placeholder="e.g. Ecuadorian chocolate &amp; salted butterscotch">
+            <datalist id="flavours">
+              <option value="Ecuadorian chocolate &amp; salted butterscotch"></option>
+              <option value="Madagascan vanilla, cream &amp; summer berries"></option>
+              <option value="Mango, passion fruit &amp; vanilla bean"></option>
+              <option value="Vanilla sponge with passion fruit curd"></option>
+              <option value="Salted caramel"></option>
+              <option value="Lemon"></option>
+              <option value="Carrot &amp; cinnamon"></option>
+              <option value="Not sure yet &mdash; open to suggestions"></option>
+            </datalist>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>You</legend>
+          <div class="row">
+            <div class="field">
+              <label for="f-name">Name <span class="req">(required)</span></label>
+              <input type="text" id="f-name" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="f-email">Email <span class="req">(required)</span></label>
+              <input type="email" id="f-email" name="email" required autocomplete="email" placeholder="so I can reply">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-notes">Anything else</label>
+            <textarea id="f-notes" name="notes" placeholder="Allergies, collection or delivery, how firm the date is&hellip;"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="hp" aria-hidden="true">
+          <label for="f-company">Company</label>
+          <input type="text" id="f-company" name="botcheck" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit" id="f-submit">Send enquiry</button>
+          <p class="form-alt">Or email <a href="mailto:jaiminisharma90@gmail.com">jaiminisharma90@gmail.com</a></p>
+        </div>
+
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <p class="fine muted" data-reveal style="--i:5">Collection from Cambridgeshire. Local delivery by arrangement.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>JaiminiMakes</a>
+    <p class="small">Celebration cakes and desserts, made to order.</p>
+    <a href="https://www.instagram.com/jaiminimakes/" target="_blank" rel="noopener">@jaiminimakes</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Page-load transition — 360ms fade, then hero entrance stagger runs */
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { document.body.classList.add('is-ready'); });
+  });
+
+  /* Sticky nav: transparent → solid + blur past 80px */
+  var nav = document.getElementById('nav');
+  var stuck = false;
+  function onScroll() {
+    var should = window.scrollY > 80;
+    if (should !== stuck) { stuck = should; nav.classList.toggle('is-stuck', should); }
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- Booking form ---------- */
+  var form = document.getElementById('booking-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.querySelector('[name="botcheck"]').value) return;   // bot
+
+      var missing = [];
+      ['f-date', 'f-name', 'f-email'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el.value.trim() || !el.checkValidity()) {
+          missing.push(el.previousElementSibling ? el.labels[0].textContent.replace(/\(required\)/, '').trim() : id);
+        }
+      });
+      if (missing.length) {
+        say('Still needed: ' + missing.join(', ') + '.');
+        var first = form.querySelector(':invalid');
+        if (first) first.focus();
+        return;
+      }
+
+      var endpoint = form.getAttribute('data-endpoint');
+      var key = form.querySelector('[name="access_key"]');
+      if (!endpoint || !key || /PASTE-YOUR/.test(key.value)) {
+        say('Form is in demo mode \u2014 nothing was sent. Add the Web3Forms access key to go live.');
+        return;
+      }
+
+      submit.disabled = true;
+      submit.textContent = 'Sending\u2026';
+      fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('bad response');
+          form.reset();
+          say('Thank you \u2014 that\u2019s with me. I\u2019ll come back within a couple of days.');
+          submit.textContent = 'Sent';
+        })
+        .catch(function () {
+          submit.disabled = false;
+          submit.textContent = 'Send enquiry';
+          say('That didn\u2019t send. Please email jaiminisharma90@gmail.com instead \u2014 sorry.');
+        });
+    });
+  }
+
+  /* Scroll reveal — fires at 20% element visibility, once */
+  var targets = document.querySelectorAll('[data-reveal]');
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('is-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
+  targets.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
