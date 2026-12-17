@@ -40,7 +40,7 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .name{font:400 25px Zodiak,Georgia,serif;letter-spacing:-.02em}
 .bar nav{display:flex;gap:clamp(18px,3vw,40px);font-weight:500;font-size:16px}
 @media(max-width:560px){.opt{display:none!important}}
-.hero{height:420vh;background:var(--orange);position:relative}
+.hero{height:480vh;background:var(--orange);position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .beat{position:absolute;will-change:opacity}
@@ -49,8 +49,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .b2{left:var(--gut);top:30%;width:21vw;opacity:0;visibility:hidden}
 .b2 .big{font-size:clamp(28px,3.1vw,58px);margin-bottom:1.6rem}
 @media(max-aspect-ratio:11/10){
- .hero{height:360vh}
- canvas{inset:var(--bar) 0 auto;height:66svh;-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+ .hero{height:400vh}
+ canvas{inset:var(--bar) 0 auto;height:66svh;-webkit-mask:linear-gradient(transparent,#000 7%,#000 88%,transparent);mask:linear-gradient(transparent,#000 7%,#000 88%,transparent)}
  .b1,.b2{left:var(--gut);right:var(--gut);width:auto;top:calc(66svh + var(--bar));bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left}
  .b1 h1,.b2 .big{font-weight:400}
  .b1{color:var(--choc)}
@@ -165,39 +165,42 @@ for(const c of C.cakes){const li=el('li'),f=el('figure'),im=el('img');im.src='im
 for(const [a,b] of C.ingredients){const li=el('li',a);li.append(el('span',b));$('ing').append(li)}
 for(const [a,b] of C.steps){const li=el('li');li.append(el('h3',a),el('p',b));$('steps').append(li)}
 
-/* ---- Scroll-cut cake: four fixed layers. Only the slice moves, and the zoom is done here ---- */
+/* ---- Scroll-cut cake: the video is a stack of stills, and scroll position picks the still ---- */
 const cv=$('cake'),cx=cv.getContext('2d'),hero=$('top'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const tall=matchMedia('(max-aspect-ratio:11/10)'),ORANGE='#df6725';
-const LAYERS={plate:[-151,501.5,1123,718.5],inner:[468,34.5,333.5,581],slice:[671,63.5,1083,539.5],body:[-.5,35.5,513,660]};  /* x, y, width, height */
-const IN=-312,OUT=85;                       /* slice position: tucked in, pulled out */
-const im={};let ready=false,cur=0,goal=0,raf=0;
-const cl=v=>Math.max(0,Math.min(1,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
-/* Camera at the start (t=0) and end (t=1): scene point at the middle of the canvas, and zoom in css px per scene px */
-const view=t=>{const W=cv.clientWidth,H=cv.clientHeight;let a,b;
-  if(tall.matches){const s=Math.min(W/800,H/900);a=[412,400,s];b=[905,350,Math.min(W/690,H/820)]}
-  else{const s=Math.min(H*.672/705,W/1400);a=[Math.min(600,1430-W/s/2),745-(H*.915-H/2)/s,s];const z=Math.max(W/1200,H/860);b=[32+W/z/2,H/z/2-104/z+36,z]}
-  const z=a[2]*Math.pow(b[2]/a[2],t),k=b[2]===a[2]?t:(1/a[2]-1/z)/(1/a[2]-1/b[2]);   /* keeps the pan in step with the zoom */
-  return[mix(a[0],b[0],k),mix(a[1],b[1],k),z]};
-const size=()=>{const r=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*r);cv.height=Math.round(cv.clientHeight*r);kick()};
-const put=(n,dx=0)=>{const[x,y,w,h]=LAYERS[n];cx.drawImage(im[n],x+dx,y,w,h)};
+const tall=matchMedia('(max-aspect-ratio:11/10)');
+const small=Math.min(innerWidth,innerHeight)<=600, N=small?60:120, set='frames/'+(small?'m':'d');
+const im=[];let cur=0,goal=0,raf=0;
+const add=(i,src)=>new Promise(r=>{const g=new Image();g.onload=()=>{im[i]=g;kick();r()};g.onerror=r;g.src=src});
+/* First still straight away, then packs of stills: coarse steps first, finer ones after */
+const loadAll=async()=>{
+  await add(still?Math.round(.8*(N-1)):0,set+(still?'-still':'-first')+'.webp');
+  if(still)return;
+  for(let k=0;k<(small?3:6);k++){
+    try{const j=await(await fetch(set+k+'.json')).json();
+      await Promise.all(Object.entries(j).map(([i,b])=>add(+i,URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:'image/webp'})))))}
+    catch(e){console.warn('Cake frames pack '+k+' did not load',e)}
+  }};
+const near=i=>{for(let d=0;d<N;d++){if(im[i-d])return im[i-d];if(im[i+d])return im[i+d]}};
+const size=()=>{const r=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;kick()};
+const put=(g,a,p)=>{const W=cv.width,H=cv.height,s=Math.max(W/g.width,H/g.height),w=g.width*s,h=g.height*s;
+  const fx=tall.matches?.475+.11*p:.5;                       /* on phones, follow the cut */
+  const x=Math.min(0,Math.max(W-w,W/2-fx*w));
+  cx.globalAlpha=a;cx.drawImage(g,x,(H-h)/2,w,h)};
 const fade=(e,v)=>{e.style.opacity=v;e.style.visibility=v<.02?'hidden':'visible'};
+const cl=v=>Math.max(0,Math.min(1,v));
 const draw=()=>{raf=0;
-  cur+=(goal-cur)*.14;if(Math.abs(goal-cur)<.0003)cur=goal;
-  const p=still?.85:cur,r=cv.width/cv.clientWidth,W=cv.clientWidth,H=cv.clientHeight;
-  if(ready){
-    const[x,y,z]=view(ease(cl((p-.12)/.76))),d=mix(IN,OUT,ease(cl((p-.02)/.84)));
-    cx.setTransform(1,0,0,1,0,0);cx.fillStyle=ORANGE;cx.fillRect(0,0,cv.width,cv.height);
-    cx.imageSmoothingQuality='high';cx.setTransform(r*z,0,0,r*z,r*(W/2-x*z),r*(H/2-y*z));
-    put('plate');put('inner');put('slice',d);put('body')}
+  cur+=(goal-cur)*.16;if(Math.abs(goal-cur)<.0004)cur=goal;
+  const p=still?.8:cur,f=p*(N-1),i=Math.floor(f),a=near(i);
+  if(a){put(a,1,p);if(im[i]&&im[i+1]&&f-i>.02)put(im[i+1],f-i,p);cx.globalAlpha=1}
   if(still){fade($('b1'),tall.matches?1:0);fade($('b2'),tall.matches?0:1)}
-  else{fade($('b1'),1-cl((p-.12)/.12));fade($('b2'),cl((p-.74)/.1))}
+  else{fade($('b1'),1-cl((p-.12)/.1));fade($('b2'),cl((p-.74)/.1))}
   if(cur!==goal)kick()};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
-const track=()=>{const r=hero.getBoundingClientRect(),run=r.height-innerHeight;goal=cl(-r.top/(run*.92));
+const track=()=>{const r=hero.getBoundingClientRect(),run=r.height-innerHeight;goal=Math.round(cl(-r.top/(run*.92))*(N-1))/(N-1);
   $('bar').classList.toggle('w',r.bottom<70);kick()};
 addEventListener('scroll',track,{passive:true});
 const ro=new ResizeObserver(()=>{size();track()});ro.observe(cv);
-Promise.all(Object.keys(LAYERS).map(n=>new Promise((ok,no)=>{const g=new Image();g.onload=()=>{im[n]=g;ok()};g.onerror=no;g.src='cake/'+n+'.webp'}))).then(()=>{ready=true;kick()}).catch(()=>console.warn('A cake layer did not load'));
+loadAll();
 
 /* ---- Form ---- */
 const F=$('form'),now=new Date();
